@@ -1,13 +1,650 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.black-overlay{
+   background-color: rgba(0, 0, 0, 0.7);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.image-overlay {
+   background-image: linear-gradient(to bottom , rgba(255, 255, 255, 0) 60% , rgba(0, 0, 0, 1));
+}
+
+
+/* ==============================
+   🔹 GLOBAL HEADER STYLES
+============================== */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.45s ease-out;
+}
+
+/* Optional - hide scroll bar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+
+header {
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  color: #686b78;
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  z-index: 9999;
+}
+
+header .header-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+}
+
+header img {
+  width: 100%;
+}
+
+/* ==============================
+   🔹 LOCATION + DROPDOWN
+============================== */
+header .location {
+  font-size: 16px;
+  margin-left: 10px;
+}
+
+header .location span {
+  font-weight: bold;
+  border-bottom: 3px solid black;
+  padding-bottom: 2px;
+}
+
+header .location svg {
+  color: #fc8019;
+  font-size: 25px;
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+/* ==============================
+   🔹 NAVIGATION LINKS
+============================== */
+nav {
+  margin-left: auto;
+  display: flex;
+  list-style: none;
+  gap: 40px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+nav li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+nav li:hover {
+  color: #fc8019;
+}
+
+nav sup {
+  color: red;
+  font-size: 12px;
+}
+
+/* ==============================
+   🔹 SIDEBAR MENU (MOBILE)
+============================== */
+.black-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  inset: 0;
+  transition: all 0.5s ease;
+}
+
+.side-menu {
+  width: 300px;
+  background-color: white;
+  height: 100%;
+  position: absolute;
+  transition: left 0.4s ease;
+}
+
+/* ==============================
+   🔹 RESPONSIVE DESIGN
+============================== */
+
+/* 📱 Small devices (phones) */
+@media (max-width: 640px) {
+  header .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  /* Logo smaller */
+  header img {
+    width: 80px;
+  }
+
+  /* Location hidden to save space */
+  header .location {
+    display: none;
+  }
+
+  /* Hide nav bar by default */
+  nav {
+    display: none;
+  }
+
+  /* When sidebar active (handled inline in React) */
+  .side-menu {
+    width: 80%;
+  }
+}
+
+/* 💻 Medium devices (tablets) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  nav {
+    gap: 20px;
+    font-size: 16px;
+  }
+
+  header .location {
+    font-size: 15px;
+  }
+
+  header img {
+    width: 90px;
+  }
+}
+
+/* 🖥️ Large screens (desktop) */
+@media (min-width: 1025px) {
+  header .location {
+    display: inline;
+  }
+
+  nav {
+    display: flex;
+  }
+}
+
+
+/* ===============================
+   🔹 Base Container
+=============================== */
+.toprest-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+/* ===============================
+   🔹 Header Section
+=============================== */
+.toprest-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.toprest-title {
+  font-size: 25px;
+  font-weight: 700;
+  color: #222;
+}
+
+.toprest-nav {
+  display: flex;
+  gap: 10px;
+}
+
+/* Arrow buttons */
+.toprest-arrow {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  background: #e2e2e7;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.toprest-arrow:hover {
+  background: #fc8019;
+  color: white;
+}
+
+/* ===============================
+   🔹 Card Scroll Section
+=============================== */
+.toprest-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.toprest-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.toprest-scroll::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 10px;
+}
+
+.toprest-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #999;
+}
+
+/* ===============================
+   🔹 Responsive Design
+=============================== */
+
+/* Mobile */
+@media (max-width: 640px) {
+  .toprest-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .toprest-title {
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .toprest-scroll {
+    gap: 12px;
+  }
+
+  .toprest-arrow {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .toprest-title {
+    font-size: 22px;
+  }
+
+  .toprest-scroll {
+    gap: 15px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .toprest-scroll {
+    overflow-x: hidden;
+  }
+}
+
+
+
+/* ===============================
+   🔹 CARD BASE STYLES
+=============================== */
+.card {
+  width: 100%;
+  max-width: 273px;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.card-image {
+  height: 180px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* Image zoom on hover */
+.card-image:hover img {
+  transform: scale(1.1);
+}
+
+/* Offer text overlay */
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+}
+
+/* Restaurant title */
+.card-title {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Rating + Time row */
+.card-info {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: #444;
+  margin-top: 4px;
+}
+
+.card-info span {
+  margin-left: 6px;
+}
+
+/* Food type & place */
+.card-details {
+  color: #555;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+/* ===============================
+   🔹 RESPONSIVE DESIGN
+=============================== */
+
+/* 📱 Small devices (phones) */
+@media (max-width: 640px) {
+  .card {
+    max-width: 100%;
+  }
+
+  .card-image {
+    height: 160px;
+  }
+
+  .card-title {
+    font-size: 18px;
+  }
+
+  .card-info {
+    font-size: 14px;
+  }
+
+  .image-overlay {
+    font-size: 15px;
+  }
+}
+
+/* 💻 Medium devices (tablets) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .card {
+    max-width: 150px;
+  }
+
+  .card-image {
+    height: 100px;
+  }
+
+  .card-title {
+    font-size: 10px;
+  }
+}
+
+/* 🖥️ Large screens (desktop) */
+@media (min-width: 1025px) {
+  .card {
+    max-width: 273px;
+  }
+}
+
+
+/* ===============================
+   🔹 Base Layout
+=============================== */
+.delivery-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+/* Header title */
+.delivery-header {
+  font-size: 25px;
+  font-weight: 700;
+  color: #222;
+  margin: 1.25rem 0;
+}
+
+/* ===============================
+   🔹 Filter Bar (Sticky / Fixed)
+=============================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 1rem 0;
+  justify-content: flex-start;
+}
+
+.filter-item {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-item:hover {
+  background: #f6f6f6;
+  transform: translateY(-2px);
+}
+
+/* Fixed header when scrolling */
+.filter-bar-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  z-index: 9999;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* ===============================
+   🔹 Responsive Grid
+=============================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .delivery-header {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .filter-item {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+footer {
+  background-color: #111827; /* Tailwind's bg-gray-900 */
+  color: #d1d5db; /* text-gray-300 */
+  padding: 2.5rem 1.25rem;
+  margin-top: 100px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  border-bottom: 1px solid #374151; /* border-gray-700 */
+  padding-bottom: 2.5rem;
+}
+
+/* Headings */
+.footer-container h2 {
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Links */
+.footer-container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-container ul li a {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-container ul li a:hover {
+  color: #f97316; /* orange-500 */
+}
+
+/* Download Images */
+.footer-container img {
+  width: 8rem;
+  cursor: pointer;
+}
+
+/* Bottom Section */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: #6b7280; /* text-gray-500 */
+  font-size: 0.875rem;
+  gap: 1rem;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.25rem;
+}
+
+.footer-social a {
+  color: #9ca3af;
+  transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #f97316;
+}
+
+/* ===============================
+   🔹 RESPONSIVE DESIGN 🔹
+================================*/
+
+/* Small devices (phones) */
+@media (max-width: 640px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-container div {
+    margin-bottom: 1rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+}
+
+/* Medium devices (tablets) */
+@media (min-width: 641px) and (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* Large devices (laptops/desktops) */
+@media (min-width: 769px) {
+  .footer-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

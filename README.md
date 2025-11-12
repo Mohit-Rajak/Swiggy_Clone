@@ -1,70 +1,106 @@
-# Getting Started with Create React App
+# 🍔 Swiggy Clone  
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A **frontend practice project** built using **React.js** and **Tailwind CSS** — inspired by the popular food delivery platform **Swiggy**.  
+This project was created **just for learning and practicing React concepts**, completed within **2 hours and 30 minutes** ⏱️  
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Live Demo  
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🧠 About the Project  
+The goal of this project was to practice React fundamentals, improve component-based design skills, and get comfortable using Tailwind CSS for responsive layouts.  
+It is **not a full-fledged product**, but a **learning activity** to explore how Swiggy-like UI can be built efficiently in a short time.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🛠️ Tech Stack  
+- ⚛️ **React.js** — Component-based architecture  
+- 🎨 **Tailwind CSS** — For modern and responsive UI  
+- 🧩 **JSX** — For cleaner UI structure  
+- ⚙️ **React Hooks:** `useState`, `useEffect`  
+- 🔁 **map() + props** — For dynamic rendering  
+- 🌟 **React Icons** — For attractive icons and visuals  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## ✨ Features  
+- 🔹 Responsive and clean UI similar to Swiggy  
+- 🔹 Dynamic rendering of restaurant cards using `map()`  
+- 🔹 Functional components with props  
+- 🔹 Smooth and minimalistic design using Tailwind  
+- 🔹 Organized folder structure for scalability  
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🧩 Folder Structure  
+```
+Swiggy-Clone/
+├── src/
+│   ├── components/
+│   │   ├── Card.jsx
+│   │   ├── Header.jsx
+│   │   ├── Footer.jsx
+│   │   └── TopRest.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── public/
+│   └── images/
+├── package.json
+└── README.md
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🧰 Installation and Setup  
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Mohit-Rajak/Swiggy-Clone.git
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. **Navigate to the project directory**
+   ```bash
+   cd swiggy-clone
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+3. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-## Learn More
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 💡 Learning Outcomes  
+- Practiced building a UI with **React + Tailwind**  
+- Improved understanding of **component reusability**  
+- Learned quick project structuring and code optimization  
+- Enhanced skills in **state management** using hooks  
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🔮 Future Improvements  
+- Add a **backend** using Node.js and Express  
+- Integrate **real-time restaurant data** using APIs  
+- Implement **search and filter functionality**  
+- Add **cart and authentication** features for a complete experience  
+- Deploy the project using **Vercel or Netlify**  
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📬 Connect with Me  
+👨‍💻 **Author:** Mohit Rajak  
+📂 **GitHub Repo:** [Swiggy Clone Repository](https://github.com/Mohit-Rajak/Swiggy-Clone)
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+⭐ **If you like this project, don’t forget to give it a star!**  
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
