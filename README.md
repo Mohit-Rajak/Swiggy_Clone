@@ -98,7 +98,7 @@ Swiggy-Clone/
 
 ## 📬 Connect with Me  
 👨‍💻 **Author:** Mohit Rajak  
-📂 **GitHub Repo:** [Swiggy Clone Repository](https://github.com/Mohit-Rajak/Swiggy-Clone)
+📂 **GitHub Repo:** [Swiggy Clone Repository](https://github.com/Mohit-Rajak/Swiggy_Clone)
 
 ---
 
